@@ -1,0 +1,16 @@
+
+{
+  "sections": {
+    "test_header": {
+      "type": "test-header",
+      "settings": {
+        "heading": "Welcome to our store",
+        "description": "<p>Add your header description here.</p>",
+        "button_label": "Learn More"
+      }
+    }
+  },
+  "order": [
+    "test_header"
+  ]
+}

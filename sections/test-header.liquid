@@ -1,0 +1,259 @@
+
+<div
+  id="test-header-{{ section.id }}"
+  class="test-header"
+>
+  <div class="test-header__container">
+    <!-- Mobile menu toggle -->
+    <button
+      class="test-header__menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="TestHeaderMenu-{{ section.id }}"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Column 1: Logo -->
+    <div class="test-header__logo">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        {% if section.settings.header_image != blank %}
+          {{
+            section.settings.header_image
+            | image_url: width: 500
+            | image_tag:
+              loading: 'lazy',
+              alt: shop.name | escape
+          }}
+        {% else %}
+          <span class="test-header__site-name">
+            {{ shop.name | escape }}
+          </span>
+        {% endif %}
+      </a>
+    </div>
+    
+    <div class="test-header__content test-header__content--desktop">
+        {% if section.settings.banner != blank %}
+            <div class="test-header__banner">
+            {{ section.settings.banner }}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Columns 2 and 3 -->
+    <div
+      id="TestHeaderMenu-{{ section.id }}"
+      class="test-header__menu"
+    >
+      <div class="test-header__content test-header__content--mobile">
+        {% if section.settings.banner != blank %}
+          <div class="test-header__banner">
+            {{ section.settings.banner }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="test-header__button">
+        {% if section.settings.button_label != blank %}
+          <a
+            href="{{ section.settings.button_link | default: '#' }}"
+            class="button test-header__link"
+          >
+            {{ section.settings.button_label | escape }}
+            {{ 'icon-test-arrow-button-right.svg' | inline_asset_content }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% style %}
+  .test-header {
+    background-color: #F5F5F5;
+    padding: 10px 0;
+  }
+  .test-header__container {
+    display: flex;
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .test-header__content--mobile,
+  .test-header__menu-toggle {
+    display: none;
+  }
+  .test-header__logo img {
+    max-width: 151.44px;
+  }
+  .test-header__link {
+    background-color: #FFF544;
+    color: #000;
+    font-size: 16px;
+    text-align: center;
+    padding: 9.21px 43px 9.21px 20px;
+    border-radius: 0;
+    min-width: 207px;
+    text-transform: uppercase;
+    transition: color .3s ease, background .3s ease;
+    position: relative;
+  }
+  .test-header__link:hover {
+    background-color: #000;
+    color: #fff;
+  }
+  .test-header__link svg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    right: 24px;
+  }
+  .test-header__link svg path {
+    transition: fill .3s ease;
+  }
+  .test-header__link:hover svg path {
+    fill: #fff;
+  }
+  .test-header__menu-toggle {
+    display: none;
+    position: absolute;
+    border: none;
+    background: none;
+    padding: 0;
+    top: 0;
+    left: clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+    bottom: 0;
+    margin: auto;
+    height: 12px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .test-header__menu-toggle span {
+    display: block;
+    width: 20px;
+    background: #000;
+    height: 2px;
+    border-radius: 2px;
+    transition: .3s ease;
+  }
+  .test-header.open .test-header__menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  .test-header.open .test-header__menu-toggle span:first-child {
+    transform: rotate(225deg) translate(-4px, -4px);
+  }
+  .test-header.open .test-header__menu-toggle span:last-child {
+    transform: rotate(-225deg) translate(-3px, 3px);
+  }
+  @media screen and (max-width: 767px) {
+    .test-header {
+        background-color: #f7f7f7;
+        padding: 21px 0;
+    }
+    .test-header.open {
+        box-shadow: 0px 2px 4px 0px #00000026;
+    }
+    .test-header__container {
+        flex-direction: column;
+    }
+    .test-header__menu,
+    .test-header__content--desktop {
+        display: none;
+    }
+    .test-header__content--mobile {
+        display: block;
+        margin-bottom: 16px;
+    }
+    .test-header__menu-toggle {
+        display: flex;
+    }
+    .test-header__menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: .3s ease;
+        padding: 0;
+        display: block;
+        background-color: #F2F2F2;
+        width: 100%;
+        position: absolute;
+        z-index: 2;
+        top: 44px;
+        text-align: center;
+    }
+    .test-header.open .test-header__menu {
+        padding: 25px clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+        max-height: 1000px;
+    }
+    .test-header__link {
+        min-width: 244px;
+        margin: auto;
+    }
+  }
+{% endstyle %}
+
+<script>
+  (() => {
+    document.addEventListener('DOMContentLoaded', () => {
+        const header = document.querySelector('.test-header');
+        const menuToggle = document.querySelector('.test-header__menu-toggle');
+        const menu = document.querySelector('.test-header__menu');
+
+        if (!header || !menuToggle || !menu) return;
+
+        menuToggle.addEventListener('click', () => {
+            header.classList.toggle('open');
+        });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Test Header",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "header_image",
+      "label": "Header image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Store logo"
+    },
+    {
+      "type": "richtext",
+      "id": "banner",
+      "label": "Banner",
+      "default": "<p>Add your description here.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Header"
+    }
+  ]
+}
+{% endschema %}
