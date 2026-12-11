@@ -46,7 +46,7 @@
 
     <!-- Columns 2 and 3 -->
     <div
-      id="TestHeaderMenu-{{ section.id }}"
+      id="test-header-menu-{{ section.id }}"
       class="test-header__menu"
     >
       <div class="test-header__content test-header__content--mobile">
@@ -63,7 +63,7 @@
             href="{{ section.settings.button_link | default: '#' }}"
             class="button test-header__link"
           >
-            {{ section.settings.button_label | escape }}
+            <span>{{ section.settings.button_label | escape }}</span>
             {{ 'icon-test-arrow-button-right.svg' | inline_asset_content }}
           </a>
         {% endif %}
@@ -103,12 +103,30 @@
     border-radius: 0;
     min-width: 207px;
     text-transform: uppercase;
-    transition: color .3s ease, background .3s ease;
+    transition: color .5s ease;
     position: relative;
   }
   .test-header__link:hover {
-    background-color: #000;
     color: #fff;
+  }
+  .test-header__link:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background-color: #000;
+    transition: width .5s ease, opacity .5s ease;
+    opacity: 0;
+  }
+  .test-header__link:hover:before {
+    width: 100%;
+    opacity: 1;
+  }
+  .test-header__link span {
+    z-index: 1;
+    position: relative;
   }
   .test-header__link svg {
     position: absolute;
@@ -116,9 +134,10 @@
     bottom: 0;
     margin: auto;
     right: 24px;
+    pointers-event: none;
   }
   .test-header__link svg path {
-    transition: fill .3s ease;
+    transition: fill .5s ease;
   }
   .test-header__link:hover svg path {
     fill: #fff;
@@ -154,6 +173,7 @@
   .test-header.open .test-header__menu-toggle span:last-child {
     transform: rotate(-225deg) translate(-3px, 3px);
   }
+  
   @media screen and (max-width: 767px) {
     .test-header {
         background-color: #f7f7f7;
