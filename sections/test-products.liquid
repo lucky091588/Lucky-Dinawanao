@@ -1,0 +1,217 @@
+<script>
+  window.rootUrl = {{ routes.root_url | json }};
+  window.shopCurrency = {{ cart.currency.iso_code | json }};
+</script>
+<script src="{{ 'test-product-popup.js' | asset_url }}" defer></script>
+
+{% liquid 
+    assign selected_products = section.settings.selected_products
+    
+    if selected_products != blank
+        assign products_to_display = selected_products
+    else
+        assign products_to_display = collections['all'].products | sort: 'create_at'
+    endif
+%}
+
+<div 
+    id="test-products-{{ section.id }}"
+    class="test-products"
+    test-products-section
+>
+    <div class="test-products__container">
+
+        {% if section.settings.heading != blank %}
+            <{{ section.settings.heading_tag | default: 'h2' }} class="test-products__heading">
+                {{ section.settings.heading | escape }}
+            </{{ section.settings.heading_tag | default: 'h2' }}>
+        {% endif %}
+
+        <div class="test-products__inner">
+            {% for product in products_to_display limit: 6 %}
+                
+                <div class="test-products__item">
+                    <figure>
+                        {% if product.featured_image %}
+                            <img
+                                src="{{ product.featured_image | image_url: width: 866 }}"
+                                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                                loading="lazy"
+                            />
+                        {% else %}
+                            {{ 'product-1' | placeholder_svg_tag }}
+                        {% endif %}
+                    </figure>
+
+                    <button
+                        type="button"
+                        class="test-products__item-popup-open"
+                        data-product-handle="{{ product.handle }}"
+                        data-modal-id={{ section.id }}
+                    >
+                        {{ 'icon-open-popup.svg' | inline_asset_content }}
+                    </button>
+                </div>
+
+            {% else %}
+                <p  class="test-products__item-empty">No products are currently available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% render 'test-product-popup', modal_id: section.id  %}
+
+{% style %}
+  .test-products {
+    padding: clamp(2.5rem, 0.268rem + 5.952vw, 5.625rem) 0 clamp(1.438rem, 0.188rem + 3.333vw, 3.188rem);
+  }
+  .test-products__container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+    min-height: clamp(26.313rem, 10.286rem + 42.738vw, 48.75rem);
+  }
+  .test-products__heading {
+    font-size: clamp(1.5rem, 0.964rem + 1.429vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: clamp(1.25rem, 0.804rem + 1.19vw, 1.875rem);
+  }
+  .test-products__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .test-products__item {
+    flex: 0 1 calc(33.3333% - 14px);
+    position: relative;
+  }
+  .test-products__item figure {
+    margin: 0;
+    height: 25vw;
+    max-height: 444px;
+  }
+  .test-products__item figure img {
+    display: block;
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+  }
+  .test-products__item-popup-open {
+    position: absolute;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .test-products__item:first-child .test-products__item-popup-open {
+    right: 35.9%;
+    top: 53.2%;
+  }
+  .test-products__item:nth-child(2) .test-products__item-popup-open {
+    right: 13.1%;
+    top: 50%;
+  }
+  .test-products__item:nth-child(3) .test-products__item-popup-open {
+    right: 34%;
+    top: 18.7%;
+  }
+  .test-products__item:nth-child(4) .test-products__item-popup-open {
+    right: 25.4%;
+    top: 16%;
+  }
+  .test-products__item:nth-child(5) .test-products__item-popup-open {
+    right: 45.9%;
+    top: 23.6%;
+  }
+  .test-products__item:last-child .test-products__item-popup-open {
+    right: 20.8%;
+    top: 36.9%;
+  }
+  .test-products__item-popup-open svg {
+    width: 22px;
+    pointers-event: none;
+  }
+  
+  @media screen and (max-width: 767px) {
+    .test-products__inner {
+        gap: 4px;
+    }
+    .test-products__item {
+        flex: 0 1 calc(50% - 2px);
+        position: relative;
+    }
+    .test-products__item figure {
+        margin: 0;
+        height: 50vw;
+        max-height: 186px;
+    }
+    .test-products__item-popup-open svg {
+        width: 15px;
+    }
+    .test-products .test-products__item .test-products__item-popup-open {
+        right: 31%;
+        top: 8%;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Test Products",
+  "tag": "section",
+  "settings": [
+    {
+    "type": "select",
+    "id": "heading_tag",
+    "label": "Heading HTML element",
+    "options": [
+        {
+            "value": "h1",
+            "label": "H1"
+        },
+        {
+            "value": "h2",
+            "label": "H2"
+        },
+        {
+            "value": "h3",
+            "label": "H3"
+        },
+        {
+            "value": "h4",
+            "label": "H4"
+        },
+        {
+            "value": "h5",
+            "label": "H5"
+        },
+        {
+            "value": "h6",
+            "label": "H6"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Welcome to our store"
+    },
+    {
+        "type": "product_list",
+        "id": "selected_products",
+        "label": "Select products",
+        "info": "Select up to 6 products. Leave blank to show the latest products.",
+        "limit": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Products"
+    }
+  ]
+}
+{% endschema %}

@@ -18,10 +18,18 @@
         "hero_button_label": "Shop Now",
         "hero_button_link": "#products",
       }
+    },
+    "test_products": {
+      "type": "test-products",
+      "settings": {
+        "heading_tag": "h2",
+        "heading": "Welcome to our store",
+      }
     }
   },
   "order": [
     "test_header",
-    "test_hero"
+    "test_hero",
+    "test_products"
   ]
 }

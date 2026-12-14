@@ -1,0 +1,375 @@
+<div 
+    class="test-product-popup"
+    id="test-product-popup-{{ modal_id | escape }}"
+    aria-hidden="true"
+    data-test-product-popup-modal
+    hidden
+>
+    <div 
+        class="test-product-popup__overlay"
+        data-test-product-popup-close
+    ></div>
+
+    <div 
+        class="test-product-popup__content"
+        role="dialog"
+        aria-modal="true"
+        aria-label="View Test Product Modal"
+        tabindex="1"
+    >
+        <button 
+            class="test-product-popup__close"
+            aria-label="Close Test Product Modal"
+            data-test-product-popup-close
+        >
+            {{ 'icon-close-popup.svg' | inline_asset_content }}
+        </button>
+
+        <div class="test-product-popup__loading" hidden></div>
+
+        <div 
+            class="test-product-popup__error"
+        >
+            <p>Cannot load product. Please try again.</p>
+        </div>
+
+        <div 
+            class="test-product-popup__details" 
+            hidden
+        >
+            <div class="test-product-popup__details-top">
+                <figure>
+                    <img class="test-product-popup__image" src="" width="240"/>
+                </figure>
+                <div class="test-product-popup__main">
+                    <h2 class="test-product-popup__heading"></h2>
+                    <p class="test-product-popup__price"></p>
+                    <p class="test-product-popup__description"></p>
+                </div>
+            </div>
+
+            <div class="test-product-popup__color">
+                <label>Color</label>
+            </div>
+
+            <div class="test-product-popup__size">
+                <label>Size</label>
+            </div>
+
+            <button
+                type="button"
+                class="test-product-popup__addtocart"
+                disabled
+            >
+                <span>Add To Cart</span>
+                {{ 'icon-test-arrow-button-right.svg' | inline_asset_content }}
+            </button>
+        </div>
+    </div>
+
+</div>
+
+{% style %}
+    @import url('https://fonts.googleapis.com/css2?family=Lustria&display=swap');
+
+    .test-product-popup[hidden] {
+        display: none;
+    }
+    .test-product-popup {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(2.5rem, 0.268rem + 5.952vw, 5.625rem) clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+    }
+    .test-product-popup__close {
+        padding: 0;
+        border: none;
+        background: none;
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        z-index: 2;
+        cursor: pointer;
+    }
+    .test-product-popup__loading[hidden] {
+        display: none;
+    }
+    .test-product-popup__loading {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .test-product-popup__loading:before {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 100px;
+        background-image: url(https://cdn.shopify.com/s/files/1/0864/9516/6629/files/tube-spinner.svg?v=1797254323);
+        background-size: cover;
+        background-position: center;
+    }
+    .test-product-popup__overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.3);
+    }
+    .test-product-popup__content {
+        box-shadow: 0px 2px 4px 0px #00000033;
+        position: relative;
+        z-index: 10;
+        background-color: #FFFFFF;
+        min-height: 447px;
+        padding: 36px 20px 25px 17px;
+        max-width: 311px;
+        width: 100%;
+    }
+    .test-product-popup__details[hidden] {
+        display: none;
+    }
+    .test-product-popup__details-top {
+        display: flex;
+        gap: 8px 10px;
+        margin-bottom: 10px;
+    }
+    .test-product-popup__details-top figure {
+        margin: 0;
+        flex: 0 1 120px;
+        min-height: 140px;
+    }
+    .test-product-popup__details-top figure img {
+        display: block;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+    .test-product-popup__main {
+        flex: 1;
+        padding-top: 13px;
+    }
+    .test-product-popup__heading {
+        font-size: 16px;
+        line-height: 1.2;
+        font-weight: 300;
+        margin: 0 0 20px;
+    }
+    .test-product-popup__price {
+        font-size: 16px;
+        line-height: 1.2;
+        font-family: "Lustria", serif;
+        margin: 0 0 12px;
+    }
+    .test-product-popup__description {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -1%;
+    }
+    .test-product-popup__details label {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+    .test-product-popup__color {
+        margin-bottom: 11.52px;
+        padding: 0 3px;
+    }
+    .test-product-popup__swatches {
+        display: flex;
+    }
+    .test-product-popup__swatch {
+        flex: 1;
+        padding: 0 20px;
+        text-align: left;
+        position: relative;
+        min-height: 40px;
+        border: 0.5px solid #000000;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 18px;
+        letter-spacing: -2%;
+        font-family: "Jost", sans-serif;
+        transition: .2s ease;
+        overflow: hidden;
+        background-color: #fff;
+    }
+    .test-product-popup__swatch:last-child {
+        flex: 1;
+        padding: 0 20px;
+        text-align: left;
+        position: relative;
+        min-height: 40px;
+        border: 0.5px solid #000000;
+        border-radius: 0;
+        cursor: pointer;
+        border-left: none;
+        padding-top: 1px;
+    }
+    .test-product-popup__swatch:before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--color-foreground);
+        transition: transform .2s ease;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        transform: translateX(100%)
+    }
+    .test-product-popup__swatch:last-child:before {
+        transform: translateX(-100%)
+    }
+    .test-product-popup__swatch.is-selected {
+        color: #fff;
+    }
+    .test-product-popup__swatch.is-selected:before {
+        transform: translateX(0)
+    }
+    .test-product-popup__swatch span:last-child {
+        position: relative;
+        z-index: 2;
+    }
+    .test-product-popup__color-swatch {
+        position: absolute;
+        width: 4px;
+        left: 0;
+        top: 0;
+        height: 100%;
+        border-right: 0.5px solid #000;
+        z-index: 2;
+    }
+    .test-product-popup__color-swatch span {
+        position: relative;
+    }
+    .test-product-popup__size {
+        padding: 0 3px;
+    }
+    .test-product-popup__size-placeholder {
+        font-size: 16px;
+        letter-spacing: -2%;
+        border: 0.5px solid #000000;
+        min-height: 40px;
+        align-items: center;
+        display: flex;
+        padding: 0 73px 0 13px;
+        cursor: pointer;
+        position: relative;
+    }
+    .test-product-popup__size-placeholder:before {
+        position: absolute;
+        width: .5px;
+        height: 100%;
+        right: 55px;
+        top: 0;
+        background: #000;
+    }
+    .test-product-popup__size-placeholder:after {
+        content: "";
+        position: absolute;
+        width: 55px;
+        height: 100%;
+        right: 0;
+        top: 0px;
+        background: url('https://cdn.shopify.com/s/files/1/0864/9516/6629/files/icon-arrow-select.svg?v=1797267404') no-repeat center;
+        transition: .3s ease;
+    }
+    .test-product-popup__size-placeholder.is-open:after {
+        transform: rotate(-180deg);
+    }
+    .test-product-popup__option ul {
+        max-height: 99px;
+        position: absolute;
+        background-color: #fff;
+        border: .5px solid #000;
+        width: 100%;
+        z-index: 2;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-align: center;
+        margin-top: -1px;
+        overflow: auto;
+    }
+    .test-product-popup__option {
+        position: relative;
+    }
+    .test-product-popup__size-button {
+        border: none;
+        padding: 0;
+        background: none;
+        font-size: 16px;
+        letter-spacing: -2%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 36px;
+        cursor: pointer;
+    }
+    .test-product-popup__addtocart[disabled] {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+    .test-product-popup__addtocart {
+        background-color: #000;
+        color: #fff;
+        font-size: 16px;
+        text-align: center;
+        padding:12.21px 43px 12.21px 20px;
+        border-radius: 0;
+        width: calc(100% - 6px);
+        margin: 0 3px;
+        text-transform: uppercase;
+        transition: color .3s ease, background .3s ease;
+        position: relative;
+        margin-top: 51px;
+        border: none;
+        cursor: pointer;
+    }
+    .test-product-popup__addtocart:hover {
+        color: #000;
+    }
+    .test-product-popup__addtocart:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 0;
+        background-color: #FFF544;
+        transition: width .5s ease, opacity .5s ease;
+        opacity: 0;
+    }
+    .test-product-popup__addtocart:hover:before {
+        width: 100%;
+        opacity: 1;
+    }
+    .test-product-popup__addtocart span {
+        z-index: 1;
+        position: relative;
+    }
+    .test-product-popup__addtocart svg {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        right: 24px;
+        pointers-event: none;
+    }
+    .test-product-popup__addtocart svg path {
+        transition: fill .5s ease;
+        fill: #fff;
+    }
+    .test-product-popup__addtocart:hover svg path {
+        fill: #000;
+    }
+{% endstyle %}
