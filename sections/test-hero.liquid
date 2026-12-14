@@ -1,0 +1,282 @@
+<div
+  id="test-hero-{{ section.id }}"
+  class="test-hero"
+>
+    <div class="test-hero__container">
+        
+        <div class="test-hero__content">
+
+            {% if section.settings.heading != blank %}
+                <{{ section.settings.heading_tag | default: 'h1' }} class="test-hero__heading">
+                    {{ section.settings.heading | escape }}
+                </{{ section.settings.heading_tag | default: 'h1' }}>
+            {% endif %}
+
+            <p class="test-hero__description">
+                {% if section.settings.hero_description_heading != blank %}
+                    {{ section.settings.hero_description_heading }}
+                {% endif %}
+                {% if section.settings.hero_description != blank %}
+                    <span class="test-hero__description-hide-mb">{{ section.settings.hero_description }}</span>
+                {% endif %}
+            </p>
+
+            <div class="test-hero__button">
+                {% if section.settings.hero_button_link != blank %}
+                    <a
+                        href="{{ section.settings.hero_button_link | default: '#' }}"
+                        class="button test-hero__link"
+                    >
+                       <span>{{ section.settings.hero_button_label | escape }}</span>
+                        {{ 'icon-test-arrow-button-right.svg' | inline_asset_content }}
+                    </a>
+                {% endif %}
+            </div>
+        
+        </div>
+    
+    </div>
+
+    {% if section.settings.hero_bottom_banner != blank %}
+        <div class="test-hero__banner">
+            <div class="test-hero__banner-container">
+                <p>{{ section.settings.hero_bottom_banner }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+{% style %}
+  .test-hero {
+    position: relative;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    {% if section.settings.hero_bg_image != blank %}
+        background-image: url('{{ section.settings.hero_bg_image | image_url: width: 2000 }}');
+    {% endif %}
+  }
+  .test-hero__container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 clamp(1rem, -0.553rem + 4.14vw, 3.174rem) clamp(2.438rem, 1.902rem + 1.429vw, 3.188rem);
+    min-height: clamp(26.313rem, 10.286rem + 42.738vw, 48.75rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+  .test-hero__content {
+    max-width: 490px;
+  }
+  .test-hero__heading {
+    font-size: clamp(1.875rem, 0.089rem + 4.762vw, 4.375rem);
+    font-weight: 500;
+    line-height: 1;
+    margin: 0 0 clamp(1.5rem, 0.339rem + 3.095vw, 3.125rem);
+  }
+  .test-hero__description {
+    margin: 0;
+    font-size: clamp(1rem, 0.821rem + 0.476vw, 1.25rem);
+  }
+  .test-hero__link {
+    background-color: #000;
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    padding:12.21px 43px 12.21px 20px;
+    border-radius: 0;
+    min-width: 220px;
+    text-transform: uppercase;
+    transition: color .3s ease, background .3s ease;
+    position: relative;
+    margin-top: clamp(1.5rem, 0.339rem + 3.095vw, 3.125rem);
+  }
+  .test-hero__link:hover {
+    color: #000;
+  }
+  .test-hero__link:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background-color: #FFF544;
+    transition: width .5s ease, opacity .5s ease;
+    opacity: 0;
+  }
+  .test-hero__link:hover:before {
+    width: 100%;
+    opacity: 1;
+  }
+  .test-hero__link span {
+    z-index: 1;
+    position: relative;
+  }
+  .test-hero__link svg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    right: 24px;
+    pointers-event: none;
+  }
+  .test-hero__link svg path {
+    transition: fill .5s ease;
+    fill: #fff;
+  }
+  .test-hero__link:hover svg path {
+    fill: #000;
+  }
+  .test-hero__banner {
+    background-color: #F5F5F5;
+    padding: 4.69px 0;
+  }
+  .test-hero__banner-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 clamp(1rem, -0.553rem + 4.14vw, 3.174rem);
+  }
+  .test-hero__banner p {
+    font-size: clamp(0.875rem, 0.786rem + 0.238vw, 1rem);
+    text-align: center;
+    text-transform: uppercase;
+  }
+  @media screen and (max-width: 1200px) {
+    .test-hero__heading,
+    .test-hero__description {
+        margin-bottom: 20px;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .test-hero {
+        background: none;
+    }
+    .test-hero:before {
+      content: '';
+      {% if section.settings.hero_bg_image_mobile != blank %}
+            background-image: url('{{ section.settings.hero_bg_image_mobile | image_url: width: 1000 }}');
+      {% endif %}
+      background-size: cover;
+      background-position: center;
+      height: calc(100% - 157px);
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .test-hero__container {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    .test-hero__content {
+      padding-top: 49px;
+      text-align: center;
+      max-width: 100%;
+    }
+    .test-hero__heading {
+        margin-bottom: 24px;
+    }
+    .test-hero__description-hide-mb {
+      display: none;
+    }
+    .test-hero__link {
+        margin: 192px auto 0;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Test Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image_mobile",
+      "label": "Hero Background Image Mobile"
+    },
+    {
+    "type": "select",
+    "id": "heading_tag",
+    "label": "Heading HTML element",
+    "options": [
+        {
+            "value": "h1",
+            "label": "H1"
+        },
+        {
+            "value": "h2",
+            "label": "H2"
+        },
+        {
+            "value": "h3",
+            "label": "H3"
+        },
+        {
+            "value": "h4",
+            "label": "H4"
+        },
+        {
+            "value": "h5",
+            "label": "H5"
+        },
+        {
+            "value": "h6",
+            "label": "H6"
+        }
+    ],
+    "default": "h1"
+    },
+    {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Welcome to our store"
+    },
+    {
+      "type": "text",
+      "id": "hero_description_heading",
+      "label": "Description heading",
+      "default": "Add your description here."
+    },
+    {
+      "type": "text",
+      "id": "hero_description",
+      "label": "Description",
+      "default": "Add your description here."
+    },
+    {
+      "type": "text",
+      "id": "hero_button_label",
+      "label": "Button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "hero_bottom_banner",
+      "label": "Hero Bottom Banner",
+      "default": "Add your description here."
+    },
+  ],
+  "presets": [
+    {
+      "name": "Test Hero"
+    }
+  ]
+}
+{% endschema %}
